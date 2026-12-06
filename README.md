@@ -123,4 +123,4 @@ The login page (`auth/login.php`) lists the following local demo accounts (all u
 
 
 
-Abdulkarem Abubakar Ajogal (Abzed) - [@Abdulkarem-04](https://github.com/Abdulkarem-04)
+
