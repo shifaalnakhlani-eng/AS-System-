@@ -121,10 +121,6 @@ The login page (`auth/login.php`) lists the following local demo accounts (all u
 - Remove or restrict local helper scripts in `tools/` (such as `tools/reset_any_user.php`) and disable the development password-reset token display in `auth/password_reset.php` before deploying beyond local development.
 - Use only dummy data. The system handles health data covered by Malaysia's PDPA.
 
-## License
 
-All rights reserved.
-
-## Author
 
 Abdulkarem Abubakar Ajogal (Abzed) - [@Abdulkarem-04](https://github.com/Abdulkarem-04)
