@@ -1,6 +1,6 @@
 # AIU Healthcare Appointment System (AS)
 
-A web-based healthcare appointment booking and consultation management system for the Albukhary International University (AIU) clinic. This repository contains the working **PHP implementation**, designed to run on XAMPP.
+A web-based healthcare appointment booking and consultation management system for the Albukhary International University (AIU) clinic. This repository contains the recovered **PHP implementation** for XAMPP. The public landing page can render from these files. Account and appointment workflows require the original MariaDB schema, which was unavailable in the recovered sources.
 
 > **Note:** The project's specification documents describe a Node/Express + React stack. This repository is the PHP/XAMPP implementation, not that stack.
 
@@ -33,7 +33,7 @@ A web-based healthcare appointment booking and consultation management system fo
 
    ```bash
    cd /path/to/xampp/htdocs
-   git clone https://github.com/Abdulkarem-04/as-system.git
+   git clone https://github.com/shifaalnakhlani-eng/AS-System-.git as-system
    ```
 
    On Windows this is usually `C:\xampp\htdocs`.
@@ -45,7 +45,6 @@ A web-based healthcare appointment booking and consultation management system fo
    - Open [phpMyAdmin](http://localhost/phpmyadmin).
    - Create a new database named `appointment_system_db`.
    - Import your SQL schema and base seed dump into `appointment_system_db` (the `.sql` schema file is not currently included in this repository).
-   - Optional: once base user records exist, you can run the local helper scripts `tools/seed_providers.php` and `tools/seed_patient_profiles.php` to populate healthcare provider profiles, schedules, and missing patient profiles.
 
 4. **Configure the application**
 
@@ -89,20 +88,9 @@ as-system/
 | Clinic Staff | `admin/staff_dashboard.php` |
 | Clinic Admin | `admin/admin_dashboard.php` |
 
-## Test Accounts
+## Local test accounts
 
-The login page (`auth/login.php`) lists the following local demo accounts (all using password `Password123!` once seeded in the database):
-
-| Role | Email | Password |
-|------|-------|----------|
-| Student | `student001@aiu.edu.my` | `Password123!` |
-| Staff | `staff.member1@aiu.edu.my` | `Password123!` |
-| Doctor | `dr.ahmad@aiu.edu.my` | `Password123!` |
-| Mental Health Provider | `counselor.fatima@aiu.edu.my` | `Password123!` |
-| Clinic Staff | `staff1@aiu.edu.my` | `Password123!` |
-| Clinic Admin | `admin@aiu.edu.my` | `Password123!` |
-
-**Do not use these accounts or this data in production.**
+Use only isolated test accounts provisioned by a clinic administrator after installing the original database schema.
 
 ## Testing Scenario: No-Show
 
@@ -118,9 +106,9 @@ The login page (`auth/login.php`) lists the following local demo accounts (all u
 
 - Never commit real database credentials, `.env` files, keys, or certificates.
 - Change all default passwords before any real deployment.
-- Remove or restrict local helper scripts in `tools/` (such as `tools/reset_any_user.php`) and disable the development password-reset token display in `auth/password_reset.php` before deploying beyond local development.
+- Self-service password reset is disabled pending a verified email delivery flow.
 - Use only dummy data. The system handles health data covered by Malaysia's PDPA.
 
+## Source attribution
 
-
-
+The restored modules match the local original project archive and the [upstream PHP project](https://github.com/Abdulkarem-04/as-system).
