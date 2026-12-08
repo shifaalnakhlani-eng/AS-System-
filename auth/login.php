@@ -298,58 +298,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <a href="register.php">Create one now</a>
             </div>
 
-            <!-- Demo Accounts Section -->
-            <div class="demo-section">
-                <div class="demo-title">
-                    <?php echo render_icon('info', '', 16); ?>
-                    Demo Accounts (Password: Password123!)
-                </div>
-                <div class="demo-accounts">
-                    <div class="demo-account">
-                        <strong>Student:</strong>
-                        <code style="font-family: var(--font-family-mono); font-size: 11px;">student001@aiu.edu.my</code>
-                    </div>
-                    <div class="demo-account">
-                        <strong>Staff:</strong>
-                        <code style="font-family: var(--font-family-mono); font-size: 11px;">staff.member1@aiu.edu.my</code>
-                    </div>
-                    <div class="demo-account">
-                        <strong>Doctor:</strong>
-                        <code style="font-family: var(--font-family-mono); font-size: 11px;">dr.ahmad@aiu.edu.my</code>
-                    </div>
-                    <div class="demo-account">
-                        <strong>Counselor:</strong>
-                        <code style="font-family: var(--font-family-mono); font-size: 11px;">counselor.fatima@aiu.edu.my</code>
-                    </div>
-                    <div class="demo-account">
-                        <strong>Clinic Staff:</strong>
-                        <code style="font-family: var(--font-family-mono); font-size: 11px;">staff1@aiu.edu.my</code>
-                    </div>
-                    <div class="demo-account">
-                        <strong>Admin:</strong>
-                        <code style="font-family: var(--font-family-mono); font-size: 11px;">admin@aiu.edu.my</code>
-                    </div>
-                </div>
-            </div>
-
         </div>
     </div>
 
-    <!-- Quick copy to clipboard (Optional enhancement) -->
-    <script>
-        // Add click to copy demo emails
-        document.querySelectorAll('.demo-account code').forEach(function(code) {
-            code.style.cursor = 'pointer';
-            code.title = 'Click to copy';
-            code.addEventListener('click', function() {
-                navigator.clipboard.writeText(this.textContent);
-                const original = this.style.backgroundColor;
-                this.style.backgroundColor = 'var(--success-light)';
-                setTimeout(() => {
-                    this.style.backgroundColor = original;
-                }, 300);
-            });
-        });
-    </script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 # AIU Healthcare Appointment System (AS)
 
-A web-based healthcare appointment booking and consultation management system for the Albukhary International University (AIU) clinic. This repository contains the recovered **PHP implementation** for XAMPP. The public landing page can render from these files. Account and appointment workflows require the original MariaDB schema, which was unavailable in the recovered sources.
+A web-based healthcare appointment booking and consultation management system for the Albukhary International University (AIU) clinic. This repository contains the recovered **PHP implementation** for XAMPP. The public landing page can render from these files. The repository includes a MariaDB schema reconstructed for the recovered PHP code and a fictional local demo seed.
 
 > **Note:** The project's specification documents describe a Node/Express + React stack. This repository is the PHP/XAMPP implementation, not that stack.
 
@@ -44,7 +44,7 @@ A web-based healthcare appointment booking and consultation management system fo
 
    - Open [phpMyAdmin](http://localhost/phpmyadmin).
    - Create a new database named `appointment_system_db`.
-   - Import your SQL schema and base seed dump into `appointment_system_db` (the `.sql` schema file is not currently included in this repository).
+   - Import [database/schema.sql](database/schema.sql) into that database using phpMyAdmin or the MySQL CLI.
 
 4. **Configure the application**
 
@@ -88,9 +88,21 @@ as-system/
 | Clinic Staff | `admin/staff_dashboard.php` |
 | Clinic Admin | `admin/admin_dashboard.php` |
 
-## Local test accounts
+## Local demo and verification
 
-Use only isolated test accounts provisioned by a clinic administrator after installing the original database schema.
+Create a separate database named `appointment_system_demo`, apply the schema, and set `AIU_DB_NAME` to it. Pass a password of at least 16 characters to `php tools/seed_demo.php` over standard input. It creates six fictional accounts with the local parts `student`, `staff`, `doctor`, `counsellor`, `reception`, and `admin` under `example.invalid`. It also creates demo availability for both providers.
+
+Start the PHP app. To use PHP's built-in server locally, set `AIU_BASE_URL=http://127.0.0.1:8095`, then run `php -S 127.0.0.1:8095` from the root. On a freshly seeded database run `python tools/smoke_demo.py`. The smoke test covers role-specific login, booking, the doctor and admin views, access restrictions, and the appointment audit trail. An additional local admin check confirmed the appointment moved from Confirmed to Checked In and wrote status history.
+
+## Local browser previews
+
+![Public landing page](previews/landing.png)
+
+![Student dashboard with fictional appointment](previews/student-dashboard.png)
+
+![Doctor dashboard with fictional demonstration data](previews/doctor-dashboard.png)
+
+![Administrator dashboard on the local demo instance](previews/admin-dashboard.png)
 
 ## Testing Scenario: No-Show
 

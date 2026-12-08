@@ -1,12 +1,12 @@
 <?php
 // Database Configuration
-define('DB_HOST', 'localhost');
-define('DB_USER', 'root');
-define('DB_PASS', '');
-define('DB_NAME', 'appointment_system_db');
+define('DB_HOST', getenv('AIU_DB_HOST') ?: 'localhost');
+define('DB_USER', getenv('AIU_DB_USER') ?: 'root');
+define('DB_PASS', getenv('AIU_DB_PASSWORD') ?: '');
+define('DB_NAME', getenv('AIU_DB_NAME') ?: 'appointment_system_db');
 
 // Create connection
-$conn = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);
+$conn = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME, (int)(getenv('AIU_DB_PORT') ?: 3306));
 
 // Check connection
 if ($conn->connect_error) {

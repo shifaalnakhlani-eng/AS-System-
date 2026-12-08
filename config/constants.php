@@ -6,7 +6,7 @@
 
 // ===== SITE CONFIGURATION =====
 define('SITE_NAME', 'AIU Healthcare System');
-define('BASE_URL', 'http://localhost/as-system');
+define('BASE_URL', getenv('AIU_BASE_URL') ?: 'http://localhost/as-system');
 
 // ===== SESSION CONFIGURATION =====
 define('SESSION_TIMEOUT', 28800); // 8 hours in seconds (8 * 60 * 60)
