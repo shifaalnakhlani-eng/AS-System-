@@ -96,6 +96,8 @@ Start the PHP app. To use PHP's built-in server locally, set `AIU_BASE_URL=http:
 
 ## Local browser previews
 
+Captured at 3200 by 1960 pixels in Playwright using a separate MariaDB instance and fictional demonstration accounts.
+
 ![Public landing page](previews/landing.png)
 
 ![Student dashboard with fictional appointment](previews/student-dashboard.png)
